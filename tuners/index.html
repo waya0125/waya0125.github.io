@@ -172,7 +172,7 @@ footer { margin-top: 32px; font-size: 13px; color: var(--label); }
   <header>
     <h1>チューナー動作確認一覧</h1>
     <p class="lead">手元で開発・保有しているテレビチューナーの、Windows（TVTest）と Linux（Mirakurun・KonomiTV）での動作確認の一覧です。</p>
-    <p class="meta">最終更新：2026-11-26</p>
+    <p class="meta">最終更新：2026-12-05</p>
   </header>
 
   <section class="summary" aria-label="要約" id="summary"></section>
@@ -272,6 +272,11 @@ const devices = [
     linux: { mark: "good", date: "2026-11-19", repos: ["waya0125/recfriio"] },
     official: [["製品ページ", "https://sknet-web.co.jp/product/mtvu3s/index.html"], ["ダウンロード", "https://sknet-web.co.jp/product/mtvu3s/download.html"]], officialNote: "",
     note: "TVTest 0.10.0 で選局を確認（D 0 / E 0 / S 0）。Windows は 8.1 以降が必要です。Linux では地デジ・BS・CS の受信で誤り 0 でした。" },
+  { maker: "BUFFALO", name: "DT-H30/U2", conn: "USB 0411:0128（0411:0144 もあり）", band: "地デジ", bcas: "本体の差込口", prep: true,
+    win: { mark: "ok", date: "未確認", repos: [["i4M1k0SU/DTH10-series-driver", "BonDriver_DTH"]] },
+    linux: { mark: "ok", date: "2026-12-05", repos: [["i4M1k0SU/DTH10-series-driver", "dth コマンド"], ["waya0125/recdth", "dth を recpt1 と同じ引数で使うラッパー"]] },
+    official: [["製品ページ", "https://www.buffalo.jp/product/detail/dt-h30_u2.html"], ["ソフトウェア", "https://www.buffalo.jp/product/detail/software/dt-h30_u2.html"]], officialNote: "",
+    note: "Linux で dth を使い、地デジの受信と本体の B-CAS での復号を確認しました（TS のエラー 0）。ドライバーに組み込まれた互換ファームウェアで動くため、純正ドライバーのファイルは要りません。確かめたのは 0411:0128 の個体で、0411:0144 は未確認です。" },
   { maker: "BUFFALO", name: "DT-H45/U2", conn: "USB 0411:0128", band: "地デジ", bcas: "本体の差込口", prep: true,
     win: { mark: "ok", date: "未確認", repos: [["i4M1k0SU/DTH10-series-driver", "BonDriver_DTH"]] },
     linux: { mark: "good", date: "2026-11-25", repos: [["i4M1k0SU/DTH10-series-driver", "dth コマンド"], ["waya0125/recdth", "dth を recpt1 と同じ引数で使うラッパー"]] },
